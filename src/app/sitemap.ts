@@ -20,6 +20,7 @@ const STATIC_PAGES: { path: string; updated: string; priority: number }[] = [
   { path: "/process", updated: "2026-11-23", priority: 0.7 },
   { path: "/contact", updated: "2026-11-23", priority: 0.7 },
   { path: "/journal", updated: "2026-11-23", priority: 0.7 },
+  { path: "/finish-board", updated: "2026-12-10", priority: 0.6 },
   { path: "/privacy", updated: "2026-11-23", priority: 0.2 },
 ];
 

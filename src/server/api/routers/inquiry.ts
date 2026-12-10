@@ -2,6 +2,7 @@ import "server-only";
 
 import { TRPCError } from "@trpc/server";
 import { projectInquirySchema } from "@/features/contact/schema";
+import { filterKnownFinishIds } from "@/features/finish-board/catalog";
 import { createMemoryRateLimiter } from "@/lib/rate-limit";
 import {
   createInquiryReferenceId,
@@ -11,14 +12,13 @@ import { baseProcedure, createTRPCRouter } from "@/server/api/trpc";
 
 const inquiryRateLimiter = createMemoryRateLimiter({
   maxRequests: 5,
-  windowMs: 15 * 60 * 1000, // 5 inquiries per 15 minutes per client key
+  windowMs: 15 * 60 * 1000,
 });
 
 export const inquiryRouter = createTRPCRouter({
   submit: baseProcedure
     .input(projectInquirySchema)
     .mutation(async ({ ctx, input }) => {
-      // Honeypot spam trap: return a neutral response without forwarding
       if (input.companyWebsite) {
         return {
           status: "received_demo" as const,
@@ -37,6 +37,11 @@ export const inquiryRouter = createTRPCRouter({
         });
       }
 
-      return processProjectInquiry(input);
+      const finishBoard = filterKnownFinishIds(input.finishBoard ?? []);
+
+      return processProjectInquiry({
+        ...input,
+        finishBoard: finishBoard.length > 0 ? finishBoard : undefined,
+      });
     }),
 });

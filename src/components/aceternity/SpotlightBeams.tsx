@@ -5,6 +5,8 @@ import { cn } from '@/lib/utils';
 
 interface SpotlightBeamsProps {
   className?: string;
+  /** Keeps gradient ids unique when more than one beam field is mounted. */
+  idPrefix?: string;
 }
 
 const BEAM_PATHS = [
@@ -20,7 +22,10 @@ const BEAM_PATHS = [
  * Adapted from Aceternity UI's Spotlight + BackgroundBeams.
  * Re-engineered strictly in monochrome steel/ivory architectural skylight tones.
  */
-export function SpotlightBeams({ className }: SpotlightBeamsProps) {
+export function SpotlightBeams({
+  className,
+  idPrefix = "bs",
+}: SpotlightBeamsProps) {
   const prefersReducedMotion = useReducedMotion();
 
   return (
@@ -42,7 +47,7 @@ export function SpotlightBeams({ className }: SpotlightBeamsProps) {
           {BEAM_PATHS.map((_, idx) => (
             <motion.linearGradient
               key={`beam-grad-${idx}`}
-              id={`bs-beam-grad-${idx}`}
+              id={`${idPrefix}-beam-grad-${idx}`}
               gradientUnits="userSpaceOnUse"
               initial={{ x1: '0%', x2: '0%', y1: '0%', y2: '0%' }}
               animate={
@@ -81,7 +86,7 @@ export function SpotlightBeams({ className }: SpotlightBeamsProps) {
             />
             <path
               d={d}
-              stroke={`url(#bs-beam-grad-${idx})`}
+              stroke={`url(#${idPrefix}-beam-grad-${idx})`}
               strokeWidth="1.2"
               strokeLinecap="round"
               fill="none"

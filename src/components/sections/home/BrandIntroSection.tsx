@@ -1,35 +1,35 @@
-import Image from "next/image";
-import { getMediaAsset } from "@/content/media";
-import { Container } from "@/components/layout/Container";
-import { SectionShell } from "@/components/layout/SectionShell";
-import { EditorialHeading } from "@/components/ui/EditorialHeading";
-import { ActionLink } from "@/components/ui/ActionLink";
-import { ArchitecturalRule } from "@/components/motion/ArchitecturalRule";
-import { RevealMask } from "@/components/motion/RevealMask";
+import Image from 'next/image';
+import { getMediaAsset } from '@/content/media';
+import { Container } from '@/components/layout/Container';
+import { SectionShell } from '@/components/layout/SectionShell';
+import { EditorialHeading } from '@/components/ui/EditorialHeading';
+import { ActionLink } from '@/components/ui/ActionLink';
+import { ArchitecturalRule } from '@/components/motion/ArchitecturalRule';
+import { RevealMask } from '@/components/motion/RevealMask';
 
 const PILLAR_VALUES = [
   {
-    code: "02.1",
-    title: "Sibling-Led Accountability",
+    code: '02.1',
+    title: 'Sibling-Led Accountability',
     detail:
-      "Operated by two siblings who remain directly responsible from structural feasibility through final millwork sign-off.",
+      'Operated by two siblings who remain directly responsible from structural feasibility through final millwork sign-off.',
   },
   {
-    code: "02.2",
-    title: "Architect & Designer Fluency",
+    code: '02.2',
+    title: 'Architect & Designer Fluency',
     detail:
-      "We read drawings at millimeter scale, protecting geometric shadow reveals, flush transitions, and material integrity.",
+      'We read drawings at millimeter scale, protecting geometric shadow reveals, flush transitions, and material integrity.',
   },
   {
-    code: "02.3",
-    title: "Houston & Austin Engineering",
+    code: '02.3',
+    title: 'Houston & Austin Engineering',
     detail:
-      "Execution calibrated for Gulf Coast humidity and soils as well as Hill Country topography and limestone sites.",
+      'Execution calibrated for Gulf Coast humidity and soils as well as Hill Country topography and limestone sites.',
   },
 ];
 
 export function BrandIntroSection() {
-  const studioMedia = getMediaAsset("bath-minimal");
+  const studioMedia = getMediaAsset('bath-minimal');
 
   return (
     <SectionShell

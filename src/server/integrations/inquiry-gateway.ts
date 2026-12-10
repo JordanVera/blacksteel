@@ -6,12 +6,26 @@ import type {
   ProjectInquiryResponse,
 } from "@/features/contact/schema";
 
+export interface InquiryDeliveryPayload {
+  referenceId: string;
+  fullName: string;
+  email: string;
+  phone: string | null;
+  projectLocation: ProjectInquiryParsed["projectLocation"];
+  neighborhood: string | null;
+  propertyType: ProjectInquiryParsed["propertyType"] | null;
+  projectType: ProjectInquiryParsed["projectType"];
+  budgetRange: ProjectInquiryParsed["budgetRange"] | null;
+  timeline: ProjectInquiryParsed["timeline"] | null;
+  designStatus: ProjectInquiryParsed["designStatus"] | null;
+  projectDescription: string;
+  photoUrls: string[];
+  finishBoard: string[];
+}
+
 export interface InquiryDeliveryAdapter {
   readonly isConfigured: boolean;
-  deliver(
-    inquiry: ProjectInquiryParsed,
-    referenceId: string
-  ): Promise<{ delivered: boolean }>;
+  deliver(payload: InquiryDeliveryPayload): Promise<{ delivered: boolean }>;
 }
 
 /**
@@ -24,17 +38,19 @@ export interface InquiryDeliveryAdapter {
 class ScaffoldInquiryAdapter implements InquiryDeliveryAdapter {
   get isConfigured(): boolean {
     return Boolean(
-      process.env.RESEND_API_KEY && process.env.INQUIRY_RECIPIENT_EMAIL
+      process.env.RESEND_API_KEY && process.env.INQUIRY_RECIPIENT_EMAIL,
     );
   }
 
-  async deliver(): Promise<{ delivered: boolean }> {
-    if (!this.isConfigured) {
+  async deliver(
+    payload: InquiryDeliveryPayload,
+  ): Promise<{ delivered: boolean }> {
+    if (!this.isConfigured || !payload.referenceId) {
       return { delivered: false };
     }
 
-    // Provider integration hook: connect Resend / Postmark / CRM webhook here
-    // once owner-confirmed credentials are configured.
+    // Provider integration hook: send `payload` through Resend / Postmark
+    // or a CRM webhook once owner-confirmed credentials are configured.
     return { delivered: false };
   }
 }
@@ -46,11 +62,34 @@ export function createInquiryReferenceId(): string {
   return `BS-${token}`;
 }
 
+export function serializeInquiry(
+  inquiry: ProjectInquiryParsed,
+  referenceId: string,
+): InquiryDeliveryPayload {
+  return {
+    referenceId,
+    fullName: inquiry.fullName,
+    email: inquiry.email,
+    phone: inquiry.phone ?? null,
+    projectLocation: inquiry.projectLocation,
+    neighborhood: inquiry.neighborhood ?? null,
+    propertyType: inquiry.propertyType ?? null,
+    projectType: inquiry.projectType,
+    budgetRange: inquiry.budgetRange ?? null,
+    timeline: inquiry.timeline ?? null,
+    designStatus: inquiry.designStatus ?? null,
+    projectDescription: inquiry.projectDescription,
+    photoUrls: inquiry.photoUrls ?? [],
+    finishBoard: inquiry.finishBoard ?? [],
+  };
+}
+
 export async function processProjectInquiry(
-  inquiry: ProjectInquiryParsed
+  inquiry: ProjectInquiryParsed,
 ): Promise<ProjectInquiryResponse> {
   const referenceId = createInquiryReferenceId();
-  const result = await activeAdapter.deliver(inquiry, referenceId);
+  const payload = serializeInquiry(inquiry, referenceId);
+  const result = await activeAdapter.deliver(payload);
 
   if (result.delivered) {
     return {
@@ -67,6 +106,6 @@ export async function processProjectInquiry(
     referenceId,
     deliveryConfigured: false,
     message:
-      "Your inquiry passed full validation on our server. Email and CRM delivery are not yet connected in this scaffold environment — once BLACKSTEEL configures its delivery provider, inquiries submitted here will route directly to the studio.",
+      "Your brief has been validated under this reference. Email delivery is not connected yet, so a principal will not see it automatically. Please call or write the studio if you do not hear back.",
   };
 }

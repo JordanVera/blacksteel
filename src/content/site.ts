@@ -30,6 +30,7 @@ export const FOOTER_COLUMNS = {
     { label: "Our Company", href: "/about" },
     { label: "Our Approach", href: "/process" },
     { label: "Journal", href: "/journal" },
+    { label: "Finish Board", href: "/finish-board" },
     { label: "Start a Project", href: "/contact" },
   ],
   expertise: [

@@ -15,6 +15,7 @@
     "@trpc/client": "^11.29.7",
     "@trpc/server": "^11.29.7",
     "@trpc/tanstack-react-query": "^11.29.7",
+    "@vercel/blob": "^2.9.0",
     "client-only": "^0.0.1",
     "clsx": "^2.1.1",
     "lucide-react": "^1.77.0",

@@ -14,6 +14,7 @@ import {
   type MaterialBoardItem,
 } from "@/components/aceternity/DraggableMaterialDeck";
 import { ArchitecturalCompare } from "@/components/aceternity/ArchitecturalCompare";
+import { ActionLink } from "@/components/ui/ActionLink";
 import { cn } from "@/lib/utils";
 
 const LENS_STUDIES = [
@@ -200,8 +201,11 @@ export function CraftDetailsSection() {
           </div>
 
           {/* Right 5 Cols: Aceternity Draggable Material Sample Deck */}
-          <div className="lg:col-span-5">
+          <div className="space-y-6 lg:col-span-5">
             <DraggableMaterialDeck items={materialBoards} />
+            <ActionLink href="/finish-board" variant="contrast-underline">
+              Build your finish board
+            </ActionLink>
           </div>
         </div>
 

@@ -6,7 +6,8 @@ import { BUSINESS_PROFILE, telephoneHref } from "@/content/business";
 import { Container } from "@/components/layout/Container";
 import { SectionShell } from "@/components/layout/SectionShell";
 import { PageHero } from "@/components/sections/shared/PageHero";
-import { ProjectInquiryForm } from "@/components/forms/ProjectInquiryForm";
+import { SpotlightBeams } from "@/components/aceternity/SpotlightBeams";
+import { InquiryWizard } from "@/components/forms/inquiry/InquiryWizard";
 
 export const metadata: Metadata = buildPageMetadata({
   title: "Contact a Houston & Austin Remodeling Contractor",
@@ -15,7 +16,17 @@ export const metadata: Metadata = buildPageMetadata({
   path: "/contact",
 });
 
-export default function ContactPage() {
+export default async function ContactPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ board?: string | string[] }>;
+}) {
+  const params = await searchParams;
+  const boardToken = Array.isArray(params.board) ? params.board[0] : params.board;
+  const photoUploadsEnabled = Boolean(
+    process.env.BLOB_READ_WRITE_TOKEN || process.env.BLOB_STORE_ID,
+  );
+
   return (
     <>
       <PageHero
@@ -29,7 +40,7 @@ export default function ContactPage() {
       <SectionShell surface="canvas" spacing="spacious">
         <Container>
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-16">
-            <aside className="space-y-10 lg:col-span-5">
+            <aside className="order-2 space-y-10 lg:order-1 lg:col-span-4">
               <div className="space-y-4">
                 <p className="eyebrow-label text-[#5C5B58] dark:text-[#A7A6A3]">
                   What Happens Next
@@ -57,7 +68,9 @@ export default function ContactPage() {
                         [{item.step}]
                       </span>
                       <div className="space-y-1">
-                        <h2 className="font-display text-lg font-semibold tracking-[-0.02em]">{item.title}</h2>
+                        <h2 className="font-display text-lg font-semibold tracking-[-0.02em]">
+                          {item.title}
+                        </h2>
                         <p className="text-sm leading-[1.68] text-[#34383C] dark:text-[#D8D5CF]">
                           {item.body}
                         </p>
@@ -124,26 +137,30 @@ export default function ContactPage() {
                   </div>
                 </dl>
 
-                <div className="flex items-center gap-4 border-t border-[#17191B]/12 pt-4 text-xs uppercase tracking-[0.18em] dark:border-[#A7A6A3]/20">
-                  <Link
-                    href="/locations/houston"
-                    className="underline-offset-4 hover:underline"
-                  >
+                <div className="flex flex-wrap items-center gap-4 border-t border-[#17191B]/12 pt-4 text-xs uppercase tracking-[0.18em] dark:border-[#A7A6A3]/20">
+                  <Link href="/locations/houston" className="underline-offset-4 hover:underline">
                     Houston Market
                   </Link>
                   <span className="opacity-35">/</span>
-                  <Link
-                    href="/locations/austin"
-                    className="underline-offset-4 hover:underline"
-                  >
+                  <Link href="/locations/austin" className="underline-offset-4 hover:underline">
                     Austin Market
+                  </Link>
+                  <span className="opacity-35">/</span>
+                  <Link href="/finish-board" className="underline-offset-4 hover:underline">
+                    Finish Board
                   </Link>
                 </div>
               </div>
             </aside>
 
-            <div className="lg:col-span-7">
-              <ProjectInquiryForm />
+            <div className="relative order-1 lg:order-2 lg:col-span-8">
+              <SpotlightBeams idPrefix="inquiry" className="opacity-35" />
+              <div className="relative z-10">
+                <InquiryWizard
+                  initialBoardToken={boardToken}
+                  photoUploadsEnabled={photoUploadsEnabled}
+                />
+              </div>
             </div>
           </div>
         </Container>

@@ -84,6 +84,11 @@ function buildLlmsTxt(): string {
     link("About", "/about"),
     link("Process", "/process"),
     link("Contact", "/contact"),
+    link(
+      "Finish Board",
+      "/finish-board",
+      "Compose a material palette and attach it to a project inquiry.",
+    ),
     "",
   ].join("\n");
 }
