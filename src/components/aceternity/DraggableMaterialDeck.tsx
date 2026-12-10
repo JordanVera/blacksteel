@@ -60,7 +60,7 @@ export function DraggableMaterialDeck({
 
   return (
     <div className={cn("flex flex-col gap-5", className)}>
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
         <div className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#5C5B58]">
           <Move className="h-3.5 w-3.5" aria-hidden="true" />
           <span>Drag or Cycle Material Boards</span>

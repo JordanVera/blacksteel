@@ -110,7 +110,7 @@ export function RegionalMarketsSection() {
                 <BentoCardSpotlight surface="dark" className="h-full">
                   <Link
                     href={`/locations/${market.slug}`}
-                    className="group relative flex min-h-[480px] flex-col justify-between overflow-hidden p-6 sm:min-h-[540px] sm:p-8"
+                    className="group relative flex min-h-[340px] flex-col justify-between overflow-hidden p-4 sm:min-h-[540px] sm:p-8"
                   >
                     <Image
                       src={media.src}
@@ -125,7 +125,7 @@ export function RegionalMarketsSection() {
                     />
 
                     {/* Top Regional Coordinates */}
-                    <div className="relative z-10 flex items-center justify-between gap-4">
+                    <div className="relative z-10 flex flex-wrap items-center justify-between gap-2">
                       <span className="glass-photo px-3 py-1.5 font-mono text-[10px] font-medium tabular-nums uppercase tracking-[0.2em]">
                         {market.coordinatesLabel}
                       </span>
@@ -135,13 +135,13 @@ export function RegionalMarketsSection() {
                     </div>
 
                     {/* Bottom Smoked-Steel Regional Brief */}
-                    <div className="relative z-10 glass-steel p-6 text-[#F2F0EC] sm:p-7">
+                    <div className="relative z-10 glass-steel p-4 text-[#F2F0EC] sm:p-7">
                       <div className="flex items-end justify-between gap-4">
                         <div>
                           <p className="eyebrow-label text-[#A7A6A3]">
                             {market.state}
                           </p>
-                          <h3 className="mt-1 font-display text-4xl font-semibold tracking-[-0.03em] text-[#F2F0EC] sm:text-5xl">
+                          <h3 className="mt-1 font-display text-3xl font-semibold tracking-[-0.03em] text-[#F2F0EC] sm:text-5xl">
                             {market.city}
                           </h3>
                         </div>
@@ -154,11 +154,11 @@ export function RegionalMarketsSection() {
                         </span>
                       </div>
 
-                      <p className="mt-4 max-w-[46ch] text-sm leading-[1.68] text-[#D8D5CF]">
+                      <p className="mt-4 hidden max-w-[46ch] text-sm leading-[1.68] text-[#D8D5CF] sm:block">
                         {market.subheadline}
                       </p>
 
-                      <div className="mt-5 flex flex-wrap gap-x-3 gap-y-1.5 border-t border-[#A7A6A3]/22 pt-4 font-mono text-[10px] uppercase tracking-[0.15em] text-[#A7A6A3]">
+                      <div className="mt-5 hidden flex-wrap gap-x-3 gap-y-1.5 border-t border-[#A7A6A3]/22 pt-4 font-mono text-[10px] uppercase tracking-[0.15em] text-[#A7A6A3] sm:flex">
                         {market.serviceAreas.slice(0, 5).map((area) => (
                           <span key={area}>{area}</span>
                         ))}

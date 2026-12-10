@@ -194,7 +194,7 @@ export function CraftDetailsSection() {
                 </p>
               </div>
               <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.18em] text-[#5C5B58]">
-                Hover Image to Magnify
+                Touch or press to magnify
               </span>
             </div>
           </div>

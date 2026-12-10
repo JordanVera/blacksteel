@@ -31,13 +31,25 @@ export function FlipWords({
   }, [duration, prefersReducedMotion, words.length]);
 
   const activeWord = words[index] ?? words[0] ?? "";
+  const sizer = words.reduce(
+    (longest, word) => (word.length > longest.length ? word : longest),
+    "",
+  );
 
   if (prefersReducedMotion) {
     return <span className={cn("inline-block", className)}>{activeWord}</span>;
   }
 
   return (
-    <span className={cn("relative inline-flex overflow-hidden align-bottom", className)}>
+    <span
+      className={cn(
+        "relative inline-grid max-w-full justify-items-start overflow-hidden align-bottom",
+        className,
+      )}
+    >
+      <span aria-hidden="true" className="invisible col-start-1 row-start-1">
+        {sizer}
+      </span>
       <AnimatePresence mode="wait" initial={false}>
         <motion.span
           key={activeWord}
@@ -45,7 +57,7 @@ export function FlipWords({
           animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
           exit={{ opacity: 0, y: -14, filter: "blur(6px)" }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="inline-block"
+          className="col-start-1 row-start-1"
         >
           {activeWord}
         </motion.span>

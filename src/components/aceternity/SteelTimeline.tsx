@@ -80,7 +80,7 @@ export function SteelTimeline({ stages }: SteelTimelineProps) {
             {/* Smoked-Glass Deliverable Card */}
             <div className="lg:col-span-7">
               <div className="glass-surface arch-crosshair p-6 sm:p-8">
-                <div className="flex items-center justify-between border-b border-[#17191B]/12 pb-3.5 dark:border-[#A7A6A3]/20">
+                <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-[#17191B]/12 pb-3.5 dark:border-[#A7A6A3]/20">
                   <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#5C5B58] dark:text-[#A7A6A3]">
                     Phase Deliverables &amp; Controls
                   </span>

@@ -50,7 +50,7 @@ export function MovingBorderButton({
       {/* Inner Architectural Surface */}
       <span
         className={cn(
-          "relative z-10 inline-flex items-center justify-center gap-2.5 px-7 py-4 font-mono text-[11px] font-medium uppercase tracking-[0.2em] transition-colors duration-300",
+          "relative z-10 inline-flex w-full items-center justify-center gap-2.5 px-7 py-4 font-mono text-[11px] font-medium uppercase tracking-[0.2em] transition-colors duration-300",
           variant === "obsidian"
             ? "bg-[#17191B] text-[#F2F0EC] group-hover:bg-[#222528]"
             : "bg-[#F2F0EC] text-[#17191B] group-hover:bg-[#E8E5DF]"

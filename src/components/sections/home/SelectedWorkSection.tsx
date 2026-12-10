@@ -25,7 +25,7 @@ export function SelectedWorkSection() {
               eyebrow="Selected Work"
               size="section"
               title="Architectural studies in custom remodeling and spatial craft."
-              description="Hover to isolate focus or open Quick Specs for an immediate smoked-glass dossier of completed BLACKSTEEL remodeling and millwork."
+              description="Open Quick Specs for an immediate smoked-glass dossier of completed BLACKSTEEL remodeling and millwork."
             />
           </RevealMask>
 

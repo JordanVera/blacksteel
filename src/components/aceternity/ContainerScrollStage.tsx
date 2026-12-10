@@ -1,6 +1,6 @@
 'use client';
 
-import { useRef, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import {
   motion,
   useReducedMotion,
@@ -25,6 +25,15 @@ export function ContainerScrollStage({
 }: ContainerScrollStageProps) {
   const stageRef = useRef<HTMLDivElement>(null);
   const prefersReducedMotion = useReducedMotion();
+  const [tilt, setTilt] = useState(false);
+
+  useLayoutEffect(() => {
+    const media = window.matchMedia('(min-width: 768px)');
+    const update = () => setTilt(media.matches);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, []);
 
   const { scrollYProgress } = useScroll({
     target: stageRef,
@@ -34,25 +43,26 @@ export function ContainerScrollStage({
   const rotateX = useTransform(scrollYProgress, [0, 1], [15, 0]);
   const scale = useTransform(scrollYProgress, [0, 1], [0.94, 1]);
   const translateY = useTransform(scrollYProgress, [0, 1], [28, 0]);
+  const showTilt = tilt && !prefersReducedMotion;
 
   return (
     <div
       ref={stageRef}
-      style={{ perspective: '1200px' }}
+      style={showTilt ? { perspective: '1200px' } : undefined}
       className={cn('relative w-full', className)}
     >
       <motion.div
         style={
-          prefersReducedMotion
-            ? undefined
-            : {
+          showTilt
+            ? {
                 rotateX,
                 scale,
                 y: translateY,
                 transformStyle: 'preserve-3d',
               }
+            : undefined
         }
-        className="will-change-transform border border-[#A7A6A3]/25 bg-[#17191B] p-2 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.85)] sm:p-3"
+        className="border border-[#A7A6A3]/25 bg-[#17191B] p-2 shadow-[0_40px_100px_-30px_rgba(0,0,0,0.85)] sm:p-3 md:will-change-transform"
       >
         <div className="relative overflow-hidden border border-[#F2F0EC]/12 bg-[#17191B]">
           {children}
