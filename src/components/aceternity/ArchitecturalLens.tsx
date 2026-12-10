@@ -1,9 +1,21 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, useState, useSyncExternalStore, type ReactNode } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ScanSearch } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+const NARROW_VIEWPORT = "(max-width: 639px)";
+
+function subscribeNarrowViewport(onStoreChange: () => void) {
+  const media = window.matchMedia(NARROW_VIEWPORT);
+  media.addEventListener("change", onStoreChange);
+  return () => media.removeEventListener("change", onStoreChange);
+}
+
+function getNarrowViewportSnapshot() {
+  return window.matchMedia(NARROW_VIEWPORT).matches;
+}
 
 interface ArchitecturalLensProps {
   children: ReactNode;
@@ -29,6 +41,12 @@ export function ArchitecturalLens({
   const [isHovering, setIsHovering] = useState(false);
   const [pinned, setPinned] = useState(false);
   const [position, setPosition] = useState({ x: 220, y: 160 });
+  const isNarrow = useSyncExternalStore(
+    subscribeNarrowViewport,
+    getNarrowViewportSnapshot,
+    () => false,
+  );
+  const activeLensSize = isNarrow ? Math.min(lensSize, 120) : lensSize;
 
   const updatePointer = (clientX: number, clientY: number) => {
     const rect = containerRef.current?.getBoundingClientRect();
@@ -69,8 +87,8 @@ export function ArchitecturalLens({
       {children}
 
       {/* Top Optical Telemetry Pill & Keyboard Inspect Toggle */}
-      <div className="pointer-events-none absolute inset-x-4 top-4 z-20 flex items-center justify-between gap-2">
-        <span className="glass-photo px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em]">
+      <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex flex-col items-start gap-2 sm:inset-x-4 sm:top-4 sm:flex-row sm:items-center sm:justify-between">
+        <span className="glass-photo max-w-full px-3 py-1 font-mono text-[10px] uppercase leading-snug tracking-[0.16em] sm:tracking-[0.2em]">
           {label}
         </span>
         <button
@@ -100,8 +118,8 @@ export function ArchitecturalLens({
             transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
             className="pointer-events-none absolute inset-0 z-10 overflow-hidden"
             style={{
-              maskImage: `radial-gradient(circle ${lensSize / 2}px at ${position.x}px ${position.y}px, black 98%, transparent 100%)`,
-              WebkitMaskImage: `radial-gradient(circle ${lensSize / 2}px at ${position.x}px ${position.y}px, black 98%, transparent 100%)`,
+              maskImage: `radial-gradient(circle ${activeLensSize / 2}px at ${position.x}px ${position.y}px, black 98%, transparent 100%)`,
+              WebkitMaskImage: `radial-gradient(circle ${activeLensSize / 2}px at ${position.x}px ${position.y}px, black 98%, transparent 100%)`,
               transformOrigin: `${position.x}px ${position.y}px`,
             }}
           >
@@ -128,10 +146,10 @@ export function ArchitecturalLens({
             exit={{ opacity: 0, scale: 0.85 }}
             transition={{ duration: 0.18 }}
             style={{
-              width: lensSize,
-              height: lensSize,
-              left: position.x - lensSize / 2,
-              top: position.y - lensSize / 2,
+              width: activeLensSize,
+              height: activeLensSize,
+              left: position.x - activeLensSize / 2,
+              top: position.y - activeLensSize / 2,
             }}
             className="pointer-events-none absolute z-20 rounded-full border border-[#F2F0EC]/80 shadow-[0_0_0_1px_rgba(23,25,27,0.85),0_20px_50px_rgba(0,0,0,0.65)]"
           >

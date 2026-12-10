@@ -366,6 +366,10 @@
   line-height: 0.94;
   letter-spacing: -0.038em;
   font-weight: 600;
+
+  @media (max-width: 340px) {
+    font-size: 2.45rem;
+  }
 }
 
 @utility display-statement {

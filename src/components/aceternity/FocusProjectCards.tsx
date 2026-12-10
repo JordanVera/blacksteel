@@ -56,8 +56,9 @@ export function FocusProjectCards({ projects }: FocusProjectCardsProps) {
         onMouseEnter={() => setHoveredIndex(index)}
         onMouseLeave={() => setHoveredIndex(null)}
         className={cn(
-          "group relative overflow-hidden border border-[#17191B]/16 bg-[#17191B] transition-all duration-500 dark:border-[#A7A6A3]/24",
-          isDimmed && "opacity-75 md:scale-[0.985] md:blur-[1.2px]",
+          "group relative flex flex-col overflow-hidden border border-[#17191B]/16 bg-[#17191B] transition-all duration-500 dark:border-[#A7A6A3]/24",
+          isDimmed &&
+            "[@media(hover:hover)]:opacity-75 [@media(hover:hover)]:md:scale-[0.985] [@media(hover:hover)]:md:blur-[1.2px]",
           variant === "lead" && "lg:col-span-12",
           variant === "wide" && "lg:col-span-7",
           variant === "tall" && "lg:col-span-5"
@@ -65,10 +66,10 @@ export function FocusProjectCards({ projects }: FocusProjectCardsProps) {
       >
         <div
           className={cn(
-            "relative flex w-full flex-col justify-between gap-12 overflow-hidden p-4 sm:p-6",
-            variant === "lead" && "min-h-[440px] lg:min-h-[540px]",
-            variant === "wide" && "min-h-[440px] lg:min-h-[480px]",
-            variant === "tall" && "min-h-[440px] lg:min-h-[480px]"
+            "relative aspect-[4/5] w-full overflow-hidden sm:aspect-auto",
+            variant === "lead" && "sm:min-h-[440px] lg:min-h-[540px]",
+            variant === "wide" && "sm:min-h-[440px] lg:min-h-[480px]",
+            variant === "tall" && "sm:min-h-[440px] lg:min-h-[480px]"
           )}
         >
           <Image
@@ -84,70 +85,66 @@ export function FocusProjectCards({ projects }: FocusProjectCardsProps) {
           />
           <div
             aria-hidden="true"
-            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#17191B]/92 via-[#17191B]/30 to-[#17191B]/25"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#17191B]/70 via-transparent to-transparent sm:bg-gradient-to-t sm:from-[#17191B]/92 sm:via-[#17191B]/30 sm:to-[#17191B]/25"
           />
 
-          {/* Top Telemetry Strip */}
-          <div className="relative z-10 flex items-center justify-between gap-3">
-            <span className="glass-photo px-3 py-1 font-mono text-[10px] font-medium tabular-nums uppercase tracking-[0.2em]">
+          <div className="absolute inset-x-4 top-4 z-10 flex items-center justify-between gap-3 sm:inset-x-6 sm:top-6">
+            <span className="glass-photo px-3 py-1 font-mono text-[10px] font-medium tabular-nums uppercase tracking-[0.16em] sm:tracking-[0.2em]">
               [{project.index}] {project.category}
             </span>
 
-            <div className="flex items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setSelectedProject(project)}
+              aria-label={`Quick inspect ${project.name}`}
+              className="glass-photo inline-flex h-8 w-8 shrink-0 items-center justify-center transition-colors hover:border-[#F2F0EC]/60 hover:bg-[#F2F0EC] hover:text-[#17191B] cursor-pointer"
+            >
+              <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+
+        <div className="relative z-10 sm:absolute sm:inset-x-6 sm:bottom-6">
+          <div
+            className={cn(
+              "glass-steel flex flex-col justify-between gap-5 p-5 sm:p-6",
+              variant === "lead" && "sm:flex-row sm:items-end"
+            )}
+          >
+            <div className="space-y-2">
+              <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A7A6A3] sm:tracking-[0.2em]">
+                {project.neighborhood} · {project.city}, {project.state}
+              </p>
+              <h3
+                className={cn(
+                  "font-display font-semibold tracking-[-0.03em] text-[#F2F0EC]",
+                  variant === "lead"
+                    ? "text-2xl sm:text-4xl"
+                    : "text-xl sm:text-2xl"
+                )}
+              >
+                {project.name}
+              </h3>
+              <p className="max-w-[54ch] text-xs leading-[1.65] text-[#D8D5CF] sm:text-sm">
+                {project.shortDescription}
+              </p>
+            </div>
+
+            <div className="flex shrink-0 flex-wrap items-center gap-2.5">
               <button
                 type="button"
                 onClick={() => setSelectedProject(project)}
-                aria-label={`Quick inspect ${project.name}`}
-                className="glass-photo inline-flex h-8 w-8 items-center justify-center transition-colors hover:border-[#F2F0EC]/60 hover:bg-[#F2F0EC] hover:text-[#17191B] cursor-pointer"
+                className="border border-[#F2F0EC]/25 px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F2F0EC] transition-colors hover:border-[#F2F0EC] hover:bg-[#F2F0EC]/10 cursor-pointer"
               >
-                <Maximize2 className="h-3.5 w-3.5" aria-hidden="true" />
+                Quick Specs
               </button>
-            </div>
-          </div>
-
-          {/* Bottom Smoked-Steel Dossier Bar */}
-          <div className="relative z-10">
-            <div
-              className={cn(
-                "glass-steel flex flex-col justify-between gap-5 p-5 sm:p-6",
-                variant === "lead" && "sm:flex-row sm:items-end"
-              )}
-            >
-              <div className="space-y-2">
-                <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A7A6A3]">
-                  {project.neighborhood} · {project.city}, {project.state}
-                </p>
-                <h3
-                  className={cn(
-                    "font-display font-semibold tracking-[-0.03em] text-[#F2F0EC]",
-                    variant === "lead"
-                      ? "text-2xl sm:text-4xl"
-                      : "text-xl sm:text-2xl"
-                  )}
-                >
-                  {project.name}
-                </h3>
-                <p className="max-w-[54ch] text-xs leading-[1.65] text-[#D8D5CF] sm:text-sm">
-                  {project.shortDescription}
-                </p>
-              </div>
-
-              <div className="flex shrink-0 flex-wrap items-center gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setSelectedProject(project)}
-                  className="border border-[#F2F0EC]/25 px-3.5 py-2.5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#F2F0EC] transition-colors hover:border-[#F2F0EC] hover:bg-[#F2F0EC]/10 cursor-pointer"
-                >
-                  Quick Specs
-                </button>
-                <Link
-                  href={`/projects/${project.slug}`}
-                  className="inline-flex items-center gap-1.5 border border-[#F2F0EC] bg-[#F2F0EC] px-4 py-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#17191B] transition-colors hover:bg-[#D8D5CF]"
-                >
-                  <span>Study</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
-                </Link>
-              </div>
+              <Link
+                href={`/projects/${project.slug}`}
+                className="inline-flex items-center gap-1.5 border border-[#F2F0EC] bg-[#F2F0EC] px-4 py-2.5 font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-[#17191B] transition-colors hover:bg-[#D8D5CF]"
+              >
+                <span>Study</span>
+                <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+              </Link>
             </div>
           </div>
         </div>

@@ -33,7 +33,7 @@ export function ExpertiseSection({ pillars }: ExpertiseSectionProps) {
             eyebrow="Capabilities"
             size="section"
             title="Four architectural disciplines, anchored by custom remodeling."
-            description="Move across each tile to inspect our discipline scope—spanning bespoke kitchens and baths, ground-up structural additions, disciplined general contracting, and complex restoration."
+            description="Each tile opens a discipline—bespoke kitchens and baths, ground-up structural additions, disciplined general contracting, and complex restoration."
           />
 
           <ActionLink href="/services" variant="underline">
@@ -49,7 +49,7 @@ export function ExpertiseSection({ pillars }: ExpertiseSectionProps) {
           {remodeling ? (
             <BentoCardSpotlight
               surface="dark"
-              className="lg:col-span-7 min-h-[460px]"
+              className="lg:col-span-7 lg:min-h-[460px]"
             >
               <div className="relative flex h-full flex-col justify-between p-6 sm:p-8">
                 <div className="absolute inset-0 z-0 opacity-35 transition-opacity duration-500 group-hover/spotlight:opacity-45">
@@ -63,7 +63,7 @@ export function ExpertiseSection({ pillars }: ExpertiseSectionProps) {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#17191B] via-[#17191B]/72 to-[#17191B]/55" />
                 </div>
 
-                <div className="relative z-10 flex items-center justify-between gap-4">
+                <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <span className="glass-photo px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em]">
                     [{remodeling.index}] Primary Anchor
                   </span>
@@ -117,7 +117,7 @@ export function ExpertiseSection({ pillars }: ExpertiseSectionProps) {
 
           {/* Secondary Tile — Custom Construction (5 Columns) */}
           {customConstruction ? (
-            <BentoCardSpotlight className="lg:col-span-5 min-h-[460px]">
+            <BentoCardSpotlight className="lg:col-span-5 lg:min-h-[460px]">
               <div className="flex h-full flex-col justify-between p-6 sm:p-8">
                 <div className="space-y-5">
                   <div className="flex items-center justify-between">
@@ -159,7 +159,7 @@ export function ExpertiseSection({ pillars }: ExpertiseSectionProps) {
 
           {/* Third Tile — General Contracting (5 Columns) */}
           {contracting ? (
-            <BentoCardSpotlight className="lg:col-span-5 min-h-[380px]">
+            <BentoCardSpotlight className="lg:col-span-5 lg:min-h-[380px]">
               <div className="flex h-full flex-col justify-between p-6 sm:p-8">
                 <div className="space-y-4">
                   <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#5C5B58] dark:text-[#A7A6A3]">
@@ -199,7 +199,7 @@ export function ExpertiseSection({ pillars }: ExpertiseSectionProps) {
           {restoration ? (
             <BentoCardSpotlight
               surface="dark"
-              className="lg:col-span-7 min-h-[380px]"
+              className="lg:col-span-7 lg:min-h-[380px]"
             >
               <div className="relative flex h-full flex-col justify-between p-6 sm:p-8">
                 <div className="absolute inset-0 z-0 opacity-30 transition-opacity duration-500 group-hover/spotlight:opacity-42">
@@ -213,7 +213,7 @@ export function ExpertiseSection({ pillars }: ExpertiseSectionProps) {
                   <div className="absolute inset-0 bg-gradient-to-r from-[#17191B] via-[#17191B]/82 to-[#17191B]/55" />
                 </div>
 
-                <div className="relative z-10 flex items-center justify-between gap-4">
+                <div className="relative z-10 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                   <span className="glass-photo px-3 py-1 font-mono text-[10px] uppercase tracking-[0.2em]">
                     [{restoration.index}] {restoration.eyebrow}
                   </span>

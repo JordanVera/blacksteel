@@ -101,7 +101,7 @@ export function BrandIntroSection() {
           </div>
 
           <RevealMask delay={0.14} className="lg:col-span-5">
-            <figure className="arch-crosshair relative h-full min-h-[460px] w-full overflow-hidden border border-[#17191B]/14 bg-[#34383C] dark:border-[#17191B]/16 lg:min-h-[640px]">
+            <figure className="arch-crosshair relative h-full min-h-[320px] w-full overflow-hidden border border-[#17191B]/14 bg-[#34383C] dark:border-[#17191B]/16 sm:min-h-[460px] lg:min-h-[640px]">
               <Image
                 src={studioMedia.src}
                 alt={studioMedia.alt}
@@ -114,11 +114,11 @@ export function BrandIntroSection() {
                 className="pointer-events-none absolute inset-x-0 bottom-0 h-48 bg-gradient-to-t from-[#17191B]/88 via-[#17191B]/30 to-transparent"
               />
 
-              <figcaption className="absolute inset-x-5 bottom-5 glass-steel p-5">
-                <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#A7A6A3]">
+              <figcaption className="absolute inset-x-4 bottom-4 glass-steel p-4 sm:inset-x-5 sm:bottom-5 sm:p-5">
+                <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#A7A6A3] sm:tracking-[0.2em]">
                   Material Study · 02.A
                 </div>
-                <p className="mt-2 font-display text-lg font-semibold tracking-[-0.02em] text-[#F2F0EC]">
+                <p className="mt-2 hidden font-display text-lg font-semibold tracking-[-0.02em] text-[#F2F0EC] sm:block">
                   Honed limestone planes, frameless glazing, and flush white-oak
                   joinery.
                 </p>
